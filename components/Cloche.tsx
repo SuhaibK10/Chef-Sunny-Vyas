@@ -77,7 +77,7 @@ export default function Cloche() {
           onClick={() => setOpen(true)}
           tabIndex={-1}
           aria-hidden="true"
-          className="cloche-label fixed right-[calc(108px+env(safe-area-inset-right))] bottom-[calc(38px+env(safe-area-inset-bottom))] z-50 rounded-md border-[1.5px] border-ink bg-paper-3 px-3.5 pt-2 pb-1.5 font-display text-lg leading-none font-bold whitespace-nowrap shadow-hard-sm transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+          className="cloche-label fixed hidden sm:block right-[calc(108px+env(safe-area-inset-right))] bottom-[calc(38px+env(safe-area-inset-bottom))] z-50 rounded-md border-[1.5px] border-ink bg-paper-3 px-3.5 pt-2 pb-1.5 font-display text-lg leading-none font-bold whitespace-nowrap shadow-hard-sm transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
         >
           Ask AI Rasoi
         </button>
@@ -109,22 +109,26 @@ export default function Cloche() {
       </button>
 
       {open && (
+        <div aria-hidden="true" onClick={() => setOpen(false)} className="fixed inset-0 z-40 bg-ink/45 backdrop-blur-[2px] sm:hidden" />
+      )}
+
+      {open && (
         <div
           id="cloche-panel"
           role="dialog"
           aria-label="Sunnyy's AI Rasoi"
-          className="panel-emerge fixed right-[calc(16px+env(safe-area-inset-right))] bottom-[calc(108px+env(safe-area-inset-bottom))] z-50 flex max-h-[min(600px,calc(100dvh-140px))] w-[min(390px,calc(100vw-32px))] flex-col overflow-hidden rounded-lg border-[1.5px] border-ink bg-paper shadow-hard"
+          className="panel-emerge fixed right-[calc(16px+env(safe-area-inset-right))] bottom-[calc(108px+env(safe-area-inset-bottom))] z-50 flex max-h-[min(600px,calc(100dvh-140px))] w-[min(390px,calc(100vw-32px))] flex-col overflow-hidden rounded-lg border-[1.5px] border-ink bg-ink text-paper shadow-[5px_5px_0_var(--color-chai)]"
         >
-          <div className="rule-double-b flex items-start justify-between gap-3 bg-paper-2 px-4 py-3">
+          <div className="flex items-start justify-between gap-3 border-b-[1.5px] border-ink bg-chai px-4 py-3 text-paper">
             <div>
               <p className="font-display text-xl leading-tight font-extrabold">Sunnyy&apos;s AI Rasoi</p>
-              <p className="text-xs text-ink-soft">AI kitchen helper that knows Sunnyy&apos;s recipes</p>
+              <p className="text-xs text-paper/80">AI kitchen helper that knows Sunnyy&apos;s recipes</p>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close chat"
-              className="grid size-9 place-items-center rounded border-[1.5px] border-ink hover:bg-ink hover:text-paper"
+              className="grid size-9 place-items-center rounded border-[1.5px] border-paper/50 hover:bg-paper hover:text-chai"
             >
               <CloseIcon className="size-4" />
             </button>
@@ -135,7 +139,7 @@ export default function Cloche() {
               <div
                 key={i}
                 className={`max-w-[88%] rounded-lg px-3.5 py-2.5 text-[15px] leading-relaxed ${
-                  m.role === "user" ? "self-end rounded-br-none bg-chai text-paper" : "self-start rounded-bl-none border border-rule bg-paper-3"
+                  m.role === "user" ? "self-end rounded-br-none bg-chai-light font-semibold text-ink" : "self-start rounded-bl-none border border-paper/15 bg-paper/[0.08] text-paper"
                 }`}
               >
                 <p className="whitespace-pre-line">{m.content}</p>
@@ -146,7 +150,7 @@ export default function Cloche() {
                         key={r.slug}
                         href={`/recipes/${r.slug}`}
                         onClick={() => setOpen(false)}
-                        className="flex items-center gap-3 rounded border-[1.5px] border-ink/30 bg-paper p-2 text-ink hover:border-ink"
+                        className="flex items-center gap-3 rounded border-[1.5px] border-paper-3 bg-paper-3 p-2 text-ink hover:border-chai-light"
                       >
                         <img src={thumb(r.shortId)} alt="" className="h-14 w-10 rounded-sm object-cover" />
                         <span className="flex flex-col leading-tight">
@@ -162,23 +166,23 @@ export default function Cloche() {
               </div>
             ))}
             {busy && (
-              <div className="flex items-end gap-1 self-start rounded-lg rounded-bl-none border border-rule bg-paper-3 px-4 py-3" aria-label="Cooking an answer">
-                <span className="handi-bubble size-2 rounded-full bg-chai" />
-                <span className="handi-bubble size-2 rounded-full bg-chai" />
-                <span className="handi-bubble size-2 rounded-full bg-chai" />
+              <div className="flex items-end gap-1 self-start rounded-lg rounded-bl-none border border-paper/15 bg-paper/[0.08] px-4 py-3" aria-label="Cooking an answer">
+                <span className="handi-bubble size-2 rounded-full bg-chai-light" />
+                <span className="handi-bubble size-2 rounded-full bg-chai-light" />
+                <span className="handi-bubble size-2 rounded-full bg-chai-light" />
               </div>
             )}
           </div>
 
           {msgs.length < 3 && (
-            <div className="flex flex-wrap gap-1.5 border-t border-rule px-3 py-2.5">
+            <div className="flex flex-wrap gap-1.5 border-t border-paper/15 px-3 py-2.5">
               {STARTERS.map((s) => (
                 <button
                   key={s}
                   type="button"
                   onClick={() => ask(s)}
                   disabled={busy}
-                  className="rounded border-[1.5px] border-ink/40 bg-paper-3 px-2.5 py-1 text-sm font-semibold hover:border-ink disabled:opacity-50"
+                  className="rounded border-[1.5px] border-paper/35 px-2.5 py-1 text-sm font-semibold text-paper transition-colors hover:border-chai-light hover:bg-chai-light hover:text-ink disabled:opacity-50"
                 >
                   {s}
                 </button>
@@ -191,7 +195,7 @@ export default function Cloche() {
               e.preventDefault();
               ask(input);
             }}
-            className="flex items-center gap-2 border-t border-ink p-3"
+            className="flex items-center gap-2 border-t border-paper/15 p-3"
           >
             <label htmlFor="cloche-input" className="sr-only">
               Ask about a recipe
@@ -203,18 +207,18 @@ export default function Cloche() {
               onChange={(e) => setInput(e.target.value)}
               maxLength={500}
               placeholder="Fridge mein sirf lauki hai…"
-              className="min-w-0 flex-1 rounded border-[1.5px] border-ink/50 bg-paper-3 px-3.5 py-2.5 focus:border-ink focus:outline-none"
+              className="min-w-0 flex-1 rounded border-[1.5px] border-paper/30 bg-paper/[0.08] px-3.5 py-2.5 text-paper placeholder:text-paper/45 focus:border-chai-light focus:outline-none"
             />
             <button
               type="submit"
               disabled={busy || !input.trim()}
               aria-label="Send"
-              className="grid size-11 place-items-center rounded bg-chai text-paper disabled:opacity-40"
+              className="grid size-11 place-items-center rounded bg-chai-light text-ink disabled:opacity-40"
             >
               <SendIcon />
             </button>
           </form>
-          <p className="px-4 pb-2 text-[11px] text-ink-soft">AI answers can be wrong. Check the recipe before cooking.</p>
+          <p className="px-4 pb-2 text-[11px] text-paper/55">AI answers can be wrong. Check the recipe before cooking.</p>
         </div>
       )}
     </>

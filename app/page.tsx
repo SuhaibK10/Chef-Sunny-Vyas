@@ -21,33 +21,41 @@ export default async function Home() {
 
   return (
     <>
-      {/* Hero: the book's title page on the left, the radio on the right */}
+      {/*
+        Hero: the book's title page on the left, the radio on the right.
+        On phones the order is title, radio, then intro and buttons, so the radio is on screen on landing.
+      */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid border-b border-ink lg:grid-cols-2">
-          <div className="flex flex-col gap-5 pt-10 pb-8 lg:border-r lg:border-ink lg:py-14 lg:pr-10">
+        <div className="grid border-b border-ink lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
+          <div className="flex flex-col gap-2 pt-6 pb-5 sm:gap-4 sm:pt-10 lg:col-start-1 lg:row-start-1 lg:border-r lg:border-ink lg:pt-14 lg:pr-10 lg:pb-5">
             <p className="kicker">
-              Rasoi FM · {SITE.city} · Sirf shakahari · 🏆 {SITE.award}
+              Rasoi FM · {SITE.city} · Sirf shakahari<span className="hidden sm:inline"> · 🏆 {SITE.award}</span>
             </p>
-            <h1 className="flex flex-col gap-3">
-              <span className="font-display text-[clamp(76px,12vw,128px)] leading-[1.2] font-extrabold text-chai" lang="hi">
+            <h1 className="flex flex-col gap-1 sm:gap-3">
+              <span className="font-display text-[clamp(58px,12vw,128px)] leading-[1.2] font-extrabold text-chai" lang="hi">
                 ब्राउन शेफ
               </span>
-              <span className="font-display text-[clamp(34px,4.6vw,50px)] leading-[1.05] font-extrabold">Sunnyy Vyas ki rasoi.</span>
+              <span className="font-display text-[clamp(28px,4.6vw,50px)] leading-[1.05] font-extrabold">Sunnyy Vyas ki rasoi.</span>
             </h1>
+          </div>
+
+          <div className="pb-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col lg:justify-center lg:py-10 lg:pl-10">
+            <RadioTuner />
+          </div>
+
+          <div className="flex flex-col gap-5 pb-8 lg:col-start-1 lg:row-start-2 lg:border-r lg:border-ink lg:pr-10 lg:pb-14">
             <p className="dropcap max-w-[36ch] text-lg leading-relaxed sm:text-xl">
               Radio pe 15 saal bola, ab kitchen se bolta hoon. Simple, veg, unique aur dehati recipes you won&apos;t find on any menu.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/recipes" className="btn btn-ink">
-                Open the recipe book <ArrowRight />
+                <span className="sm:hidden">Recipe book</span>
+                <span className="hidden sm:inline">Open the recipe book</span> <ArrowRight />
               </Link>
               <Link href="/watch" className="btn btn-line">
                 Watch Shorts
               </Link>
             </div>
-          </div>
-          <div className="flex flex-col justify-center pb-10 lg:py-10 lg:pl-10">
-            <RadioTuner />
           </div>
         </div>
 
