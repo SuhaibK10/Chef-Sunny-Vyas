@@ -83,6 +83,31 @@ export default function Cloche() {
         </button>
       )}
 
+      {!open && (
+        // Phones: "Ask AI Rasoi" set in a slowly turning ring around the cloche, like a stamp.
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          tabIndex={-1}
+          aria-hidden="true"
+          className="fixed right-[calc(6px+env(safe-area-inset-right))] bottom-[calc(6px+env(safe-area-inset-bottom))] z-50 size-[88px] sm:hidden"
+        >
+          <svg viewBox="0 0 88 88" className="size-full overflow-visible">
+            <circle cx="44" cy="44" r="43" fill="#faf6ec" stroke="#1b1712" strokeWidth="1.5" />
+            <defs>
+              <path id="cloche-ring" d="M44 44 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0" />
+            </defs>
+            <g className="cloche-ring-text">
+              <text className="font-sans" fontSize="9.5" fontWeight="800" letterSpacing="1.2" fill="#8a4b24">
+                <textPath href="#cloche-ring" textLength="224" lengthAdjust="spacing">
+                  ASK AI RASOI • ASK AI RASOI •
+                </textPath>
+              </text>
+            </g>
+          </svg>
+        </button>
+      )}
+
       <button
         ref={buttonRef}
         type="button"
@@ -92,10 +117,10 @@ export default function Cloche() {
         aria-expanded={open}
         aria-controls="cloche-panel"
         aria-label={open ? "Close AI Rasoi" : "Ask AI Rasoi: chat about Sunnyy's recipes"}
-        className={`cloche-btn fixed right-[calc(20px+env(safe-area-inset-right))] bottom-[calc(20px+env(safe-area-inset-bottom))] z-50 grid size-[76px] place-items-center rounded-full border-[1.5px] border-ink bg-paper-3 shadow-hard-sm transition-[transform,box-shadow] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard ${open ? "cloche-open" : ""}`}
+        className={`cloche-btn fixed right-[calc(20px+env(safe-area-inset-right))] bottom-[calc(20px+env(safe-area-inset-bottom))] z-50 grid size-[60px] place-items-center rounded-full border-[1.5px] border-ink bg-paper-3 transition-[transform,box-shadow] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard sm:size-[76px] ${open ? "cloche-open" : ""}`}
       >
         {/* Ink-sketch cloche: brass dome, ink outline, ink steam rising above the button. */}
-        <svg viewBox="0 0 64 64" className="mt-1.5 size-[62px] overflow-visible" aria-hidden="true">
+        <svg viewBox="0 0 64 64" className="mt-1 size-[48px] overflow-visible sm:mt-1.5 sm:size-[62px]" aria-hidden="true">
           <path className="cloche-wisp" d="M24 20 q-4 -5 0 -10 q4 -5 0 -10" />
           <path className="cloche-wisp w2" d="M32 16 q-4 -5 0 -10 q4 -5 0 -10" />
           <path className="cloche-wisp w3" d="M40 20 q-4 -5 0 -10 q4 -5 0 -10" />
@@ -117,7 +142,7 @@ export default function Cloche() {
           id="cloche-panel"
           role="dialog"
           aria-label="Sunnyy's AI Rasoi"
-          className="panel-emerge fixed right-[calc(16px+env(safe-area-inset-right))] bottom-[calc(108px+env(safe-area-inset-bottom))] z-50 flex max-h-[min(600px,calc(100dvh-140px))] w-[min(390px,calc(100vw-32px))] flex-col overflow-hidden rounded-lg border-[1.5px] border-ink bg-ink text-paper shadow-[5px_5px_0_var(--color-chai)]"
+          className="panel-emerge fixed right-[calc(16px+env(safe-area-inset-right))] bottom-[calc(92px+env(safe-area-inset-bottom))] z-50 flex sm:bottom-[calc(108px+env(safe-area-inset-bottom))] max-h-[min(600px,calc(100dvh-140px))] w-[min(390px,calc(100vw-32px))] flex-col overflow-hidden rounded-lg border-[1.5px] border-ink bg-ink text-paper shadow-[5px_5px_0_var(--color-chai)]"
         >
           <div className="flex items-start justify-between gap-3 border-b-[1.5px] border-ink bg-chai px-4 py-3 text-paper">
             <div>

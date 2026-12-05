@@ -271,6 +271,14 @@ h3 {
   transform-origin: 53px 45px;
   animation: lid-rattle 4.2s infinite;
 }
+/* Phones: the "Ask AI Rasoi" ring turns slowly around the cloche */
+.cloche-ring-text {
+  transform-origin: 44px 44px;
+  animation: ring-turn 18s linear infinite;
+}
+@keyframes ring-turn {
+  to { transform: rotate(360deg); }
+}
 /* Peek under the lid on hover */
 .cloche-btn:hover .cloche-lid {
   animation: none;
@@ -339,6 +347,7 @@ h3 {
   .cloche-wisp,
   .handi-bubble,
   .panel-emerge,
+  .cloche-ring-text,
   .on-air::before { animation: none !important; }
   .cloche-wisp { opacity: 0.6; }
   .cloche-open .cloche-lid,
