@@ -16,7 +16,7 @@ pnpm build && pnpm start     # production check
 | `YOUTUBE_API_KEY` | All Shorts with live view counts | Public RSS feed (latest 15) + bundled list |
 | `OPENROUTER_API_KEY` | AI replies in the cloche chat | Demo mode: recipe suggestions, no AI |
 | `OPENROUTER_MODELS` | Model fallback order | Gemma 4 31B → Gemma 4 26B → `openrouter/free` |
-| `NEXT_PUBLIC_SITE_URL` | SEO tags, sitemap | `https://brown-chef-india.vercel.app` |
+| `NEXT_PUBLIC_SITE_URL` | SEO tags, sitemap | `https://chefsunnyyvyas.vercel.app` |
 
 ## Where things live
 

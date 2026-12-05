@@ -4,7 +4,11 @@
 export const SITE = {
   name: "Brown Chef India",
   person: "Sunnyy Vyas",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://brown-chef-india.vercel.app",
+  // Used for share images, sitemap and SEO tags. Set NEXT_PUBLIC_SITE_URL once there's a custom domain;
+  // until then Vercel's own production address is used automatically.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://chefsunnyyvyas.vercel.app"),
   tagline: "You won't find my recipes on any menu",
   promise: "Simple, Veg, Unique aur Dehati recipes",
   award: "Food Vlogger of the Year 2026", // CONFIRM: awarding body

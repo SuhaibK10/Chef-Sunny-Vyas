@@ -26,6 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/recipes/[slug]">)
     description,
     alternates: { canonical: `/recipes/${r.slug}` },
     openGraph: { title, description, images: [thumbWide(r.shortId)], type: "article" },
+    twitter: { card: "summary_large_image", title, description, images: [thumbWide(r.shortId)] },
   };
 }
 

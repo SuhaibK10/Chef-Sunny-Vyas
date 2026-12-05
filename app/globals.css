@@ -196,40 +196,67 @@ h3 {
   display: none;
 }
 
-/* ---------- Social tiles: lift off the page, brand tint, 3D coin-flip ---------- */
+/* ---------- Social tiles: lift off the page, fill with the brand colour, 3D coin-flip ---------- */
 .social-tile {
   --lift-shadow: var(--color-ink);
   perspective: 240px;
   transition:
     transform 0.18s ease,
-    box-shadow 0.18s ease,
-    background-color 0.18s ease;
+    box-shadow 0.18s ease;
 }
-.social-tile svg {
-  transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+.social-tile::before {
+  /* the brand colour, faded in on hover (a gradient can't be transitioned directly) */
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  background: var(--brand);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.social-tile {
+  position: relative;
+}
+.social-face {
+  grid-area: 1 / 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1),
+    opacity 0.2s ease;
+}
+.social-face-white {
+  opacity: 0;
 }
 .social-tile:hover,
 .social-tile:focus-visible {
   transform: translate(-3px, -3px);
   box-shadow: 3px 3px 0 var(--lift-shadow);
-  background-color: var(--tint);
 }
-.social-tile:hover svg,
-.social-tile:focus-visible svg {
-  transform: rotateY(360deg) scale(1.15);
+.social-tile:hover::before,
+.social-tile:focus-visible::before {
+  opacity: 1;
+}
+.social-tile:hover .social-face,
+.social-tile:focus-visible .social-face {
+  transform: rotateY(360deg) scale(1.12);
+}
+.social-tile:hover .social-face-colour,
+.social-tile:focus-visible .social-face-colour {
+  opacity: 0;
+}
+.social-tile:hover .social-face-white,
+.social-tile:focus-visible .social-face-white {
+  opacity: 1;
 }
 .social-tile:active {
   transform: translate(0, 0);
   box-shadow: 0 0 0 var(--lift-shadow);
 }
-/* On the dark footer: cream tile and a chai shadow when lifted */
+/* On the dark footer the lifted shadow is chai instead of ink */
 .social-tile-dark {
   --lift-shadow: var(--color-chai-light);
-}
-.social-tile-dark:hover,
-.social-tile-dark:focus-visible {
-  background-color: var(--color-paper-3);
-  border-color: var(--color-paper-3);
 }
 
 /* ---------- Radio dial ---------- */
@@ -318,7 +345,7 @@ h3 {
   .btn { transition: none; }
   .btn:hover { transform: none; }
   .social-tile,
-  .social-tile svg { transition: none; }
+  .social-face { transition: none; }
   .social-tile:hover,
-  .social-tile:hover svg { transform: none; }
+  .social-tile:hover .social-face { transform: none; }
 }

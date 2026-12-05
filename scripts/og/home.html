@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  The share card for the site (what WhatsApp, X, LinkedIn and iMessage show).
+  Rendered to app/opengraph-image.png by scripts/og/render.sh. Edit this file, then run that script.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Eczar:wght@600;700;800&family=Martel+Sans:wght@600;700;800&display=block" rel="stylesheet" />
+<style>
+  :root { --paper: #f2ead8; --paper-2: #e9dfc8; --paper-3: #faf6ec; --ink: #1b1712; --ink-soft: #6c6152; --chai: #8a4b24; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--paper); color: var(--ink); font-family: "Martel Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+
+  .frame { position: absolute; inset: 22px; border: 3px double var(--ink); }
+  .copy { position: absolute; left: 64px; top: 58px; width: 640px; }
+
+  .kicker { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 19px; color: var(--chai); }
+  .air { display: inline-flex; align-items: center; gap: 8px; background: var(--chai); color: var(--paper); font-size: 15px; letter-spacing: .05em; padding: 7px 10px 5px; border-radius: 4px; }
+  .air::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--paper); }
+
+  .hindi { font-family: "Eczar", serif; font-weight: 800; font-size: 128px; line-height: 1.25; color: var(--chai); margin-top: 14px; }
+  .name { font-family: "Eczar", serif; font-weight: 800; font-size: 54px; line-height: 1.05; margin-top: -6px; }
+  .tag { font-family: "Eczar", serif; font-weight: 600; font-size: 27px; color: var(--ink-soft); margin-top: 14px; }
+
+  .stats { display: flex; margin-top: 30px; border: 1.5px solid var(--ink); width: fit-content; background: var(--paper-3); }
+  .stats div { padding: 10px 20px 8px; border-right: 1.5px solid var(--ink); }
+  .stats div:last-child { border-right: 0; }
+  .stats b { display: block; font-family: "Eczar", serif; font-weight: 800; font-size: 34px; line-height: 1; }
+  .stats span { font-size: 15px; font-weight: 600; color: var(--ink-soft); }
+
+  .url { position: absolute; left: 64px; bottom: 52px; display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 21px; background: var(--ink); color: var(--paper); padding: 11px 18px 9px; border-radius: 5px; }
+
+  /* Right: portrait with two Shorts fanned behind it */
+  .stack { position: absolute; right: 70px; top: 64px; width: 380px; height: 500px; }
+  .card { position: absolute; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; background: var(--paper-2); box-shadow: 7px 7px 0 var(--ink); }
+  .card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .short { width: 190px; height: 338px; }
+  .s1 { left: -78px; top: 60px; transform: rotate(-9deg); }
+  .s2 { right: -22px; top: 46px; transform: rotate(7deg); }
+  .portrait { left: 30px; top: 8px; width: 340px; height: 406px; transform: rotate(-1.5deg); }
+
+  .award { position: absolute; right: -6px; top: 352px; width: 132px; height: 132px; border-radius: 50%; background: var(--chai); color: var(--paper); border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); display: grid; place-items: center; text-align: center; transform: rotate(10deg); }
+  .award p { font-family: "Eczar", serif; font-weight: 800; font-size: 17px; line-height: 1.08; }
+  .award p span { display: block; font-size: 30px; }
+</style>
+</head>
+<body>
+  <div class="frame"></div>
+
+  <div class="copy">
+    <p class="kicker"><span class="air">ON AIR</span> Rasoi FM · Mumbai · Sirf shakahari</p>
+    <p class="hindi" lang="hi">ब्राउन शेफ</p>
+    <p class="name">Sunnyy Vyas ki rasoi.</p>
+    <p class="tag">“You won't find my recipes on any menu.”</p>
+    <div class="stats">
+      <div><b>637K</b><span>Instagram family</span></div>
+      <div><b>500+</b><span>own veg recipes</span></div>
+      <div><b>15+</b><span>years on radio</span></div>
+    </div>
+  </div>
+
+  <p class="url">▶ Watch, cook, repeat · chefsunnyyvyas.vercel.app</p>
+
+  <div class="stack">
+    <div class="card short s1"><img src="https://i.ytimg.com/vi/wLLo18PWRvI/oar2.jpg" alt="" /></div>
+    <div class="card short s2"><img src="https://i.ytimg.com/vi/9Ql6sXrZHgY/oar2.jpg" alt="" /></div>
+    <div class="card portrait"><img src="../../public/sunnyy-vyas.jpg" alt="" /></div>
+    <div class="award"><p><span>🏆</span>Food Vlogger<br />of the Year<br />2026</p></div>
+  </div>
+</body>
+</html>
