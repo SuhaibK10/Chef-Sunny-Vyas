@@ -1,69 +1,193 @@
-import Image from "next/image";
+import Link from "next/link";
+import PressOutlet from "@/components/PressOutlet";
+import { RECIPES, getRecipe, mealOf } from "@/content/recipes";
+import { PRESS, SITE, STATS } from "@/lib/site";
+import { getShorts } from "@/lib/youtube";
+import { getRecipeOfTheDaySlug } from "@/lib/daily";
+import { thumb } from "@/lib/media";
+import RadioTuner from "@/components/RadioTuner";
+import ShortsRail from "@/components/ShortsRail";
+import RecipeCard from "@/components/RecipeCard";
+import BrandWall from "@/components/BrandWall";
+import AboutMe from "@/components/AboutMe";
+import { ArrowRight, InstagramIcon } from "@/components/Icons"
 
-export default function Home() {
+export default async function Home() {
+  const [shorts, todaySlug] = await Promise.all([getShorts(), getRecipeOfTheDaySlug()]);
+  const loved = [...shorts].sort((a, b) => b.views - a.views);
+  const latest = shorts.slice(0, 16);
+  const today = getRecipe(todaySlug) ?? RECIPES[0];
+  const fresh = RECIPES.filter((r) => r.slug !== today.slug).slice(0, 4);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      {/* Hero: the book's title page on the left, the radio on the right */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid border-b border-ink lg:grid-cols-2">
+          <div className="flex flex-col gap-5 pt-10 pb-8 lg:border-r lg:border-ink lg:py-14 lg:pr-10">
+            <p className="kicker">
+              Rasoi FM · {SITE.city} · Sirf shakahari · 🏆 {SITE.award}
+            </p>
+            <h1 className="flex flex-col gap-3">
+              <span className="font-display text-[clamp(76px,12vw,128px)] leading-[1.2] font-extrabold text-chai" lang="hi">
+                ब्राउन शेफ
+              </span>
+              <span className="font-display text-[clamp(34px,4.6vw,50px)] leading-[1.05] font-extrabold">Sunnyy Vyas ki rasoi.</span>
+            </h1>
+            <p className="dropcap max-w-[36ch] text-lg leading-relaxed sm:text-xl">
+              Radio pe 15 saal bola, ab kitchen se bolta hoon. Simple, veg, unique aur dehati recipes you won&apos;t find on any menu.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/recipes" className="btn btn-ink">
+                Open the recipe book <ArrowRight />
+              </Link>
+              <Link href="/watch" className="btn btn-line">
+                Watch Shorts
+              </Link>
+            </div>
+          </div>
+          <div className="flex flex-col justify-center pb-10 lg:py-10 lg:pl-10">
+            <RadioTuner />
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <dl className="rule-double-b grid grid-cols-2 border-x border-ink md:grid-cols-4">
+          {STATS.map((s, i) => (
+            <div
+              key={s.label}
+              className={`flex flex-col items-center px-3 py-4 text-center ${i % 2 === 0 ? "border-r border-ink" : ""} ${
+                i < 2 ? "border-b border-ink md:border-b-0" : ""
+              } ${i === 1 ? "md:border-r" : ""}`}
+            >
+              <dt className="order-2 inline-flex items-center justify-center gap-1.5 text-sm text-ink-soft">
+                {s.instagram && <InstagramIcon className="size-[18px] shrink-0" />}
+                {s.label}
+              </dt>
+              <dd className="font-display text-4xl font-extrabold tabular-nums">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* Most loved */}
+      <div className="mx-auto max-w-6xl px-4 pt-14 pb-6 sm:px-6">
+        <ShortsRail id="loved" eyebrow="Sabse zyada dekhe gaye" title="Most loved Shorts" shorts={loved.slice(0, 16)} />
+      </div>
+
+      {/* Recipe of the day, set like a feature page in a cookbook */}
+      <section aria-labelledby="today" className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <Link href={`/recipes/${today.slug}`} className="group rule-double-t grid gap-8 pt-8 md:grid-cols-[minmax(0,300px)_1fr] md:gap-12">
+          <figure className="flex flex-col gap-2">
+            <div className="relative aspect-[9/16] w-full max-w-[300px] overflow-hidden rounded-md border-[1.5px] border-ink bg-paper-2 shadow-hard">
+              <img
+                src={thumb(today.shortId)}
+                alt=""
+                className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <figcaption className="font-display text-sm text-ink-soft">
+              Fig.: {today.title}, {today.region ?? mealOf(today.meal).label}
+            </figcaption>
+          </figure>
+          <div className="flex flex-col justify-center gap-4">
+            <p className="kicker">Aaj ki recipe · Recipe of the day</p>
+            <h2 id="today" className="font-display text-6xl leading-[1.2] font-extrabold text-chai sm:text-7xl" lang="hi">
+              {today.hindi}
+            </h2>
+            <p className="font-display text-3xl font-bold">{today.title}</p>
+            <p className="max-w-prose text-lg text-ink-soft">{today.note}</p>
+            {today.tips?.[0] && (
+              <p className="salaah mt-2 max-w-prose">
+                <span className="salaah-label">RJ Sunnyy ki salaah</span>
+                {today.tips[0]}
+              </p>
+            )}
+            <span className="btn btn-ink mt-2 w-fit">
+              Cook this today <ArrowRight />
+            </span>
+          </div>
+        </Link>
+      </section>
+
+      {/* This week's recipes */}
+      <section aria-labelledby="fresh" className="mx-auto max-w-6xl px-4 pt-4 pb-16 sm:px-6">
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <div>
+            <h2 id="fresh" className="font-display text-4xl leading-none font-extrabold sm:text-5xl">
+              Is hafte ki recipes
+            </h2>
+            <p className="mt-2 text-ink-soft">Fresh from the kitchen this week.</p>
+          </div>
+          <Link href="/recipes" className="ink-link text-sm whitespace-nowrap">
+            All {RECIPES.length} recipes
+          </Link>
         </div>
-      </main>
-    </div>
+        <div className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-6">
+          {fresh.map((r, i) => (
+            <RecipeCard key={r.slug} recipe={r} n={i + 1} />
+          ))}
+        </div>
+      </section>
+
+      <AboutMe />
+
+      {/* Latest Shorts */}
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <ShortsRail id="latest" eyebrow="Naya naya" title="Latest Shorts" shorts={latest} />
+      </div>
+
+      {/* Kitchen truths / press, as newspaper clippings */}
+      <section aria-labelledby="truths" className="border-y border-ink bg-paper-2">
+        <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
+          <div className="flex flex-col gap-4">
+            <p className="kicker">Kitchen truths</p>
+            <h2 id="truths" className="font-display text-5xl leading-[1.02] font-extrabold">
+              Asli kya hai, <span className="text-chai">nakli kya hai.</span>
+            </h2>
+            <p className="max-w-prose text-lg text-ink-soft">
+              From fake paneer to aluminium cookware, Sunnyy tells you what is really going into your food. The Times of India quoted him on how to
+              spot fake paneer.
+            </p>
+          </div>
+          <div className="flex flex-col gap-5">
+            {PRESS.map((p, i) => (
+              <a
+                key={p.outlet}
+                href={p.url}
+                target="_blank"
+                rel="noopener"
+                className={`flex flex-col gap-2 border-[1.5px] border-ink bg-paper-3 p-6 shadow-hard transition-transform hover:-translate-y-1 ${
+                  i % 2 ? "rotate-[0.6deg]" : "rotate-[-0.6deg]"
+                }`}
+              >
+                <PressOutlet outlet={p.outlet} logo={p.logo} instagram={p.instagram} />
+                <p className="font-display text-2xl leading-snug font-bold">{p.title}</p>
+                <p className="text-ink-soft">&ldquo;{p.quote}&rdquo;</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Brands */}
+      <section aria-labelledby="brands" className="bg-chai text-paper">
+        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-16 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="flex max-w-2xl flex-col gap-2">
+              <p className="text-sm font-bold text-paper/80">For brands</p>
+              <h2 id="brands" className="font-display text-4xl leading-tight font-extrabold sm:text-5xl">
+                Brands that have cooked with Sunnyy.
+              </h2>
+            </div>
+            <Link href="/work-with-me" className="btn border-paper bg-paper text-ink">
+              Work with Sunnyy <ArrowRight />
+            </Link>
+          </div>
+          <div className="border-t border-paper/30 pt-6">
+            <BrandWall />
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

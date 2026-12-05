@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Brown Chef India
 
-## Getting Started
+Official website of Sunnyy Vyas (@brown_chef_india). Built by Weblicate with Next.js 16 (Cache Components), React 19, TypeScript and Tailwind CSS 4.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+cp .env.example .env.local   # then fill in the keys
+pnpm dev                     # http://localhost:3000
+pnpm build && pnpm start     # production check
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Variable | Needed for | Without it |
+|---|---|---|
+| `YOUTUBE_API_KEY` | All Shorts with live view counts | Public RSS feed (latest 15) + bundled list |
+| `OPENROUTER_API_KEY` | AI replies in the cloche chat | Demo mode: recipe suggestions, no AI |
+| `OPENROUTER_MODELS` | Model fallback order | Gemma 4 31B → Gemma 4 26B → `openrouter/free` |
+| `NEXT_PUBLIC_SITE_URL` | SEO tags, sitemap | `https://brown-chef-india.vercel.app` |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Path | What |
+|---|---|
+| `content/recipes.ts` | The 15 recipes (v1 "database"; moves to a CMS in Phase 2) |
+| `content/shorts.ts` | Snapshot of his Shorts, used as the backup list |
+| `lib/site.ts` | Profile facts, stats, brands, links. Lines marked `CONFIRM` need Sunnyy's sign-off |
+| `lib/youtube.ts` | Fetches Shorts, cached hourly (`"use cache"`) |
+| `lib/chat.ts`, `app/api/chat/route.ts` | Cloche chatbot: recipe search, prompt, quota |
+| `proxy.ts` | Sends a real 404 for unknown recipe URLs |
 
-## Learn More
+## Content rule
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Never invent a recipe in Sunnyy's name. Ingredients and steps are added only when he or his team has written them.
