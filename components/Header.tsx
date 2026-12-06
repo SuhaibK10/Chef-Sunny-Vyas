@@ -12,12 +12,25 @@ export default function Header() {
   return (
     <header className="rule-double-b sticky top-0 z-40 bg-paper/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" onClick={close} className="flex shrink-0 items-center gap-2.5" aria-label="Brown Chef India, home">
-          <span className="on-air" aria-hidden="true">
-            ON AIR
-          </span>
-          <span className="font-display text-2xl leading-none font-extrabold">Brown Chef India</span>
-        </Link>
+        {/* Phones: menu on the left, name in the middle-left, ON AIR on the right. Laptops: ON AIR + name, nav on the right. */}
+        <div className="flex min-w-0 items-center gap-2">
+          <button
+            type="button"
+            className="-ml-2 p-2 md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? <CloseIcon className="size-6" /> : <MenuIcon />}
+          </button>
+          <Link href="/" onClick={close} className="flex shrink-0 items-center gap-2.5" aria-label="Brown Chef India, home">
+            <span className="on-air hidden md:inline-flex" aria-hidden="true">
+              ON AIR
+            </span>
+            <span className="font-display text-2xl leading-none font-extrabold">Brown Chef India</span>
+          </Link>
+        </div>
 
         <nav aria-label="Main" className="hidden items-center gap-6 md:flex">
           {NAV.map((n) => (
@@ -27,16 +40,9 @@ export default function Header() {
           ))}
         </nav>
 
-        <button
-          type="button"
-          className="-mr-2 p-2 md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((o) => !o)}
-        >
-          {open ? <CloseIcon className="size-6" /> : <MenuIcon />}
-        </button>
+        <span className="on-air md:hidden" aria-hidden="true">
+          ON AIR
+        </span>
       </div>
 
       <nav id="mobile-nav" aria-label="Main" hidden={!open} className="border-t border-ink px-4 pt-2 pb-5 md:hidden">

@@ -99,7 +99,7 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
                 {meal.label}
               </Link>
             </nav>
-            <h1 className="font-display text-6xl leading-[1.2] font-extrabold text-chai sm:text-7xl" lang="hi">
+            <h1 className="pb-[0.25em] font-display text-6xl leading-[1.2] font-extrabold text-chai sm:text-7xl" lang="hi">
               {r.hindi}
             </h1>
             <p className="font-display text-3xl font-bold">{r.title}</p>

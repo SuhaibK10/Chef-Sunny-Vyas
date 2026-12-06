@@ -254,6 +254,33 @@ h3 {
   transform: translate(0, 0);
   box-shadow: 0 0 0 var(--lift-shadow);
 }
+/* Touch screens have no hover: show the same effect on tap (and while the tapped tile keeps focus) */
+@media (hover: none) {
+  .social-tile {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .social-tile:active,
+  .social-tile:focus {
+    transform: translate(-3px, -3px);
+    box-shadow: 3px 3px 0 var(--lift-shadow);
+  }
+  .social-tile:active::before,
+  .social-tile:focus::before {
+    opacity: 1;
+  }
+  .social-tile:active .social-face,
+  .social-tile:focus .social-face {
+    transform: rotateY(360deg) scale(1.12);
+  }
+  .social-tile:active .social-face-colour,
+  .social-tile:focus .social-face-colour {
+    opacity: 0;
+  }
+  .social-tile:active .social-face-white,
+  .social-tile:focus .social-face-white {
+    opacity: 1;
+  }
+}
 /* On the dark footer the lifted shadow is chai instead of ink */
 .social-tile-dark {
   --lift-shadow: var(--color-chai-light);

@@ -6,11 +6,15 @@ import { getShorts } from "@/lib/youtube";
 import { getRecipeOfTheDaySlug } from "@/lib/daily";
 import { thumb } from "@/lib/media";
 import RadioTuner from "@/components/RadioTuner";
+import LiveMumbaiTime from "@/components/LiveMumbaiTime";
+import ShortPreview from "@/components/ShortPreview";
 import ShortsRail from "@/components/ShortsRail";
 import RecipeCard from "@/components/RecipeCard";
 import BrandWall from "@/components/BrandWall";
 import AboutMe from "@/components/AboutMe";
 import { ArrowRight, InstagramIcon } from "@/components/Icons"
+
+const TODAY_STATUS = { full: "Full recipe + video", ingredients: "Ingredients + video", video: "Video recipe" } as const;
 
 export default async function Home() {
   const [shorts, todaySlug] = await Promise.all([getShorts(), getRecipeOfTheDaySlug()]);
@@ -32,7 +36,7 @@ export default async function Home() {
               Rasoi FM · {SITE.city} · Sirf shakahari<span className="hidden sm:inline"> · 🏆 {SITE.award}</span>
             </p>
             <h1 className="flex flex-col gap-1 sm:gap-3">
-              <span className="font-display text-[clamp(58px,12vw,128px)] leading-[1.2] font-extrabold text-chai" lang="hi">
+              <span className="font-display text-[clamp(48px,10vw,104px)] leading-[1.2] font-extrabold text-chai" lang="hi">
                 ब्राउन शेफ
               </span>
               <span className="font-display text-[clamp(28px,4.6vw,50px)] leading-[1.05] font-extrabold">Sunnyy Vyas ki rasoi.</span>
@@ -84,7 +88,7 @@ export default async function Home() {
 
       {/* Recipe of the day, set like a feature page in a cookbook */}
       <section aria-labelledby="today" className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <Link href={`/recipes/${today.slug}`} className="group rule-double-t grid gap-8 pt-8 md:grid-cols-[minmax(0,300px)_1fr] md:gap-12">
+        <Link href={`/recipes/${today.slug}`} className="group rule-double-t grid items-stretch gap-8 pt-8 md:grid-cols-[minmax(0,300px)_1fr] md:gap-12">
           <figure className="flex flex-col gap-2">
             <div className="relative aspect-[9/16] w-full max-w-[300px] overflow-hidden rounded-md border-[1.5px] border-ink bg-paper-2 shadow-hard">
               <img
@@ -92,14 +96,21 @@ export default async function Home() {
                 alt=""
                 className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
+              {/* Silent looping preview while on screen, like the Shorts rows */}
+              <ShortPreview id={today.shortId} />
             </div>
             <figcaption className="font-display text-sm text-ink-soft">
               Fig.: {today.title}, {today.region ?? mealOf(today.meal).label}
             </figcaption>
           </figure>
-          <div className="flex flex-col justify-center gap-4">
-            <p className="kicker">Aaj ki recipe · Recipe of the day</p>
-            <h2 id="today" className="font-display text-6xl leading-[1.2] font-extrabold text-chai sm:text-7xl" lang="hi">
+          {/* Text starts level with the top of the video; the details and button sit at the bottom */}
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-2">
+              <p className="kicker">Aaj ki recipe · Recipe of the day</p>
+              <LiveMumbaiTime />
+            </div>
+            {/* pb leaves room for below-letter vowel signs like the ू in लड्डू */}
+            <h2 id="today" className="pb-[0.25em] font-display text-6xl leading-[1.2] font-extrabold text-chai sm:text-7xl" lang="hi">
               {today.hindi}
             </h2>
             <p className="font-display text-3xl font-bold">{today.title}</p>
@@ -110,9 +121,25 @@ export default async function Home() {
                 {today.tips[0]}
               </p>
             )}
-            <span className="btn btn-ink mt-2 w-fit">
-              Cook this today <ArrowRight />
-            </span>
+            <div className="mt-auto flex flex-col gap-5 pt-2">
+              <dl className="grid grid-cols-2 border-[1.5px] border-ink bg-paper-3 sm:grid-cols-3">
+                <div className="border-r border-b border-ink px-4 py-3 sm:border-b-0">
+                  <dt className="text-xs font-bold text-ink-soft">Category</dt>
+                  <dd className="font-display text-lg font-bold">{mealOf(today.meal).label}</dd>
+                </div>
+                <div className="border-b border-ink px-4 py-3 sm:border-r sm:border-b-0">
+                  <dt className="text-xs font-bold text-ink-soft">From</dt>
+                  <dd className="font-display text-lg font-bold">{today.region ?? "Ghar ka khana"}</dd>
+                </div>
+                <div className="col-span-2 px-4 py-3 sm:col-span-1">
+                  <dt className="text-xs font-bold text-ink-soft">On the page</dt>
+                  <dd className="font-display text-lg font-bold">{TODAY_STATUS[today.status]}</dd>
+                </div>
+              </dl>
+              <span className="btn btn-ink w-fit">
+                Cook this today <ArrowRight />
+              </span>
+            </div>
           </div>
         </Link>
       </section>

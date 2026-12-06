@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RECIPES, type Meal } from "@/content/recipes";
 import { thumb } from "@/lib/media";
+import ShortPreview from "./ShortPreview";
 
 /** Each recipe category is a station. Frequencies are just for fun. */
 type Station = { meal: Meal; name: string; show: string; f: number };
@@ -198,6 +199,8 @@ export default function RadioTuner() {
               <img src={thumb(recipe.shortId)} alt="" className="absolute inset-0 size-full object-cover" />
             </Link>
           )}
+          {/* Silent looping preview of the recipe "now playing"; a new station or recipe loads a new one */}
+          {recipe && <ShortPreview key={recipe.shortId} id={recipe.shortId} />}
           <canvas
             ref={canvasRef}
             width={45}

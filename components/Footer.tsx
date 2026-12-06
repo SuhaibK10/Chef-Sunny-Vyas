@@ -36,7 +36,7 @@ export default async function Footer() {
       </div>
       <div className="border-t border-paper/20">
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-6 gap-y-1 px-4 py-5 text-sm text-paper/65 sm:px-6">
-          <p>© {year} Sunnyy Vyas · Brown Chef India. Recipes and videos may not be reused without permission.</p>
+          <p>© {year} Sunnyy Vyas · Brown Chef India</p>
           <p>
             Built by{" "}
             <a href="https://www.suhaibkhan.in" target="_blank" rel="noopener" className="hover:text-chai-light">
